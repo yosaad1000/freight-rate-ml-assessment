@@ -1,0 +1,274 @@
+{
+  "validation": {
+    "n": 12000,
+    "min": 211.08950990538543,
+    "max": 6539.032055735615,
+    "mean": 2345.6946176621577,
+    "median": 2024.0190235333657,
+    "n_quote_following": 0,
+    "path": "validation_predictions.csv"
+  },
+  "december": {
+    "n": 31,
+    "min": 815.71,
+    "max": 841.36,
+    "mean": 828.9258064516131,
+    "median": 830.08,
+    "weekday_mean": 831.631739130435,
+    "weekend_mean": 821.14625,
+    "n_quote_following": 0,
+    "market_min": 0.82947,
+    "market_max": 1.045485,
+    "path": "data/december_chart_inputs.csv",
+    "rows": [
+      {
+        "date": "2025-12-01",
+        "dow": 0,
+        "market_index": 0.83348,
+        "qcorr": 0.14654137600492498,
+        "quote_following": false,
+        "predicted_rate": 819.97
+      },
+      {
+        "date": "2025-12-02",
+        "dow": 1,
+        "market_index": 0.91466,
+        "qcorr": -0.06668379133245309,
+        "quote_following": false,
+        "predicted_rate": 830.08
+      },
+      {
+        "date": "2025-12-03",
+        "dow": 2,
+        "market_index": 0.99442,
+        "qcorr": 0.1491942882369416,
+        "quote_following": false,
+        "predicted_rate": 834.08
+      },
+      {
+        "date": "2025-12-04",
+        "dow": 3,
+        "market_index": 1.025015,
+        "qcorr": -0.04022649288752893,
+        "quote_following": false,
+        "predicted_rate": 841.36
+      },
+      {
+        "date": "2025-12-05",
+        "dow": 4,
+        "market_index": 0.9749,
+        "qcorr": 0.06906564239659163,
+        "quote_following": false,
+        "predicted_rate": 833.41
+      },
+      {
+        "date": "2025-12-06",
+        "dow": 5,
+        "market_index": 0.889795,
+        "qcorr": 0.07794678742260068,
+        "quote_following": false,
+        "predicted_rate": 823.96
+      },
+      {
+        "date": "2025-12-07",
+        "dow": 6,
+        "market_index": 0.82947,
+        "qcorr": -0.03244759268976945,
+        "quote_following": false,
+        "predicted_rate": 815.71
+      },
+      {
+        "date": "2025-12-08",
+        "dow": 0,
+        "market_index": 0.84001,
+        "qcorr": -0.054293311106185384,
+        "quote_following": false,
+        "predicted_rate": 820.86
+      },
+      {
+        "date": "2025-12-09",
+        "dow": 1,
+        "market_index": 0.91595,
+        "qcorr": 0.05206216645068127,
+        "quote_following": false,
+        "predicted_rate": 830.08
+      },
+      {
+        "date": "2025-12-10",
+        "dow": 2,
+        "market_index": 1.00061,
+        "qcorr": 0.018275063817836085,
+        "quote_following": false,
+        "predicted_rate": 833.77
+      },
+      {
+        "date": "2025-12-11",
+        "dow": 3,
+        "market_index": 1.025005,
+        "qcorr": 0.02098213954349515,
+        "quote_following": false,
+        "predicted_rate": 841.36
+      },
+      {
+        "date": "2025-12-12",
+        "dow": 4,
+        "market_index": 0.98165,
+        "qcorr": 0.014066518683578588,
+        "quote_following": false,
+        "predicted_rate": 832.67
+      },
+      {
+        "date": "2025-12-13",
+        "dow": 5,
+        "market_index": 0.898285,
+        "qcorr": 0.08040962209473455,
+        "quote_following": false,
+        "predicted_rate": 823.14
+      },
+      {
+        "date": "2025-12-14",
+        "dow": 6,
+        "market_index": 0.839715,
+        "qcorr": -0.037291783742952576,
+        "quote_following": false,
+        "predicted_rate": 818.44
+      },
+      {
+        "date": "2025-12-15",
+        "dow": 0,
+        "market_index": 0.84869,
+        "qcorr": 0.01758818661943324,
+        "quote_following": false,
+        "predicted_rate": 823.48
+      },
+      {
+        "date": "2025-12-16",
+        "dow": 1,
+        "market_index": 0.92106,
+        "qcorr": -0.1201932327406607,
+        "quote_following": false,
+        "predicted_rate": 830.7
+      },
+      {
+        "date": "2025-12-17",
+        "dow": 2,
+        "market_index": 1.00437,
+        "qcorr": 0.022258266785532305,
+        "quote_following": false,
+        "predicted_rate": 833.98
+      },
+      {
+        "date": "2025-12-18",
+        "dow": 3,
+        "market_index": 1.0342250000000002,
+        "qcorr": -0.015159163689901917,
+        "quote_following": false,
+        "predicted_rate": 840.09
+      },
+      {
+        "date": "2025-12-19",
+        "dow": 4,
+        "market_index": 0.98905,
+        "qcorr": 0.13401983720344895,
+        "quote_following": false,
+        "predicted_rate": 833.32
+      },
+      {
+        "date": "2025-12-20",
+        "dow": 5,
+        "market_index": 0.90368,
+        "qcorr": -0.08860372897572674,
+        "quote_following": false,
+        "predicted_rate": 823.13
+      },
+      {
+        "date": "2025-12-21",
+        "dow": 6,
+        "market_index": 0.84494,
+        "qcorr": -0.04860013850587276,
+        "quote_following": false,
+        "predicted_rate": 821.9
+      },
+      {
+        "date": "2025-12-22",
+        "dow": 0,
+        "market_index": 0.85998,
+        "qcorr": -0.011151141820398908,
+        "quote_following": false,
+        "predicted_rate": 821.04
+      },
+      {
+        "date": "2025-12-23",
+        "dow": 1,
+        "market_index": 0.92989,
+        "qcorr": 0.10832686742589429,
+        "quote_following": false,
+        "predicted_rate": 830.85
+      },
+      {
+        "date": "2025-12-24",
+        "dow": 2,
+        "market_index": 1.01554,
+        "qcorr": -0.05616014581404741,
+        "quote_following": false,
+        "predicted_rate": 835.95
+      },
+      {
+        "date": "2025-12-25",
+        "dow": 3,
+        "market_index": 1.045485,
+        "qcorr": 0.102351586941858,
+        "quote_following": false,
+        "predicted_rate": 839.74
+      },
+      {
+        "date": "2025-12-26",
+        "dow": 4,
+        "market_index": 0.997335,
+        "qcorr": 0.06562637923468917,
+        "quote_following": false,
+        "predicted_rate": 834.4
+      },
+      {
+        "date": "2025-12-27",
+        "dow": 5,
+        "market_index": 0.914235,
+        "qcorr": -0.04364690341305992,
+        "quote_following": false,
+        "predicted_rate": 823.55
+      },
+      {
+        "date": "2025-12-28",
+        "dow": 6,
+        "market_index": 0.857985,
+        "qcorr": -0.0825426826983754,
+        "quote_following": false,
+        "predicted_rate": 819.34
+      },
+      {
+        "date": "2025-12-29",
+        "dow": 0,
+        "market_index": 0.87007,
+        "qcorr": 0.09283171055405307,
+        "quote_following": false,
+        "predicted_rate": 822.74
+      },
+      {
+        "date": "2025-12-30",
+        "dow": 1,
+        "market_index": 0.9442699999999999,
+        "qcorr": -0.14552315670420832,
+        "quote_following": false,
+        "predicted_rate": 827.74
+      },
+      {
+        "date": "2025-12-31",
+        "dow": 2,
+        "market_index": 1.02899,
+        "qcorr": -0.015575396481829333,
+        "quote_following": false,
+        "predicted_rate": 835.86
+      }
+    ]
+  }
+}

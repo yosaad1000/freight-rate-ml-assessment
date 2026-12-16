@@ -1,0 +1,316 @@
+{
+  "features": [
+    "log_distance",
+    "distance",
+    "market_filled",
+    "market_missing",
+    "weight_abs",
+    "weight_missing",
+    "weight_negative",
+    "dow",
+    "weekend",
+    "pickup_lat",
+    "pickup_lon",
+    "delivery_lat",
+    "delivery_lon",
+    "equipment",
+    "lane_rpm",
+    "lane_n",
+    "origin_rpm",
+    "origin_n"
+  ],
+  "target": "log",
+  "weight_median": 31496.0,
+  "market_median": 1.0558,
+  "regime_threshold": -0.3624089224393039,
+  "regime_rule": "halfway_from_negative_cluster_edge_to_zero",
+  "negative_cluster_max": -0.7248178448786078,
+  "widest_gap_threshold": -0.4182650075398679,
+  "lane_fills": {
+    "lane_rpm": 2.101239115315114,
+    "lane_n": null,
+    "origin_rpm": 2.174030220671423,
+    "origin_n": null
+  },
+  "best_iteration": 411,
+  "trees_selected_on": "Mean of the May and August lane-model iterations. Those folds stop on a non-quote month. July and October stop on quote-following months, so their counts are not used.",
+  "fold_iterations": {
+    "2025-05": 393,
+    "2025-08": 429
+  },
+  "equipment_levels": [
+    "Dry Van",
+    "Flatbed",
+    "Reefer"
+  ],
+  "city_coordinates": {
+    "Albany": {
+      "lat": 43.96975,
+      "lon": -71.05842
+    },
+    "Albuquerque": {
+      "lat": 35.39918,
+      "lon": -109.59792
+    },
+    "Amarillo": {
+      "lat": 33.17137,
+      "lon": -104.36789
+    },
+    "Atlanta": {
+      "lat": 34.84933,
+      "lon": -86.2894
+    },
+    "Austin": {
+      "lat": 29.39553,
+      "lon": -99.6978
+    },
+    "Bakersfield": {
+      "lat": 33.28832,
+      "lon": -116.67935
+    },
+    "Baltimore": {
+      "lat": 38.16908,
+      "lon": -72.74564
+    },
+    "Baton Rouge": {
+      "lat": 30.50134,
+      "lon": -92.65374
+    },
+    "Birmingham": {
+      "lat": 33.45794,
+      "lon": -86.72789
+    },
+    "Boston": {
+      "lat": 39.27463,
+      "lon": -69.5
+    },
+    "Buffalo": {
+      "lat": 41.67681,
+      "lon": -78.56704
+    },
+    "Charleston": {
+      "lat": 34.15334,
+      "lon": -79.74475
+    },
+    "Chattanooga": {
+      "lat": 35.29792,
+      "lon": -87.18651
+    },
+    "Cincinnati": {
+      "lat": 37.15706,
+      "lon": -86.77499
+    },
+    "Columbia": {
+      "lat": 34.6357,
+      "lon": -83.28506
+    },
+    "Corpus Christi": {
+      "lat": 28.61374,
+      "lon": -95.89569
+    },
+    "Dallas": {
+      "lat": 31.83025,
+      "lon": -94.38343
+    },
+    "Dayton": {
+      "lat": 39.87206,
+      "lon": -85.62931
+    },
+    "Detroit": {
+      "lat": 43.61923,
+      "lon": -84.04517
+    },
+    "El Paso": {
+      "lat": 33.31075,
+      "lon": -110.3123
+    },
+    "Fort Wayne": {
+      "lat": 41.31561,
+      "lon": -85.36206
+    },
+    "Fresno": {
+      "lat": 33.07921,
+      "lon": -119.79528
+    },
+    "Grand Rapids": {
+      "lat": 43.438,
+      "lon": -86.29173
+    },
+    "Green Bay": {
+      "lat": 44.30296,
+      "lon": -87.52871
+    },
+    "Greensboro": {
+      "lat": 35.98195,
+      "lon": -82.78379
+    },
+    "Harrisburg": {
+      "lat": 39.71695,
+      "lon": -78.12481
+    },
+    "Hartford": {
+      "lat": 39.55328,
+      "lon": -72.18051
+    },
+    "Houston": {
+      "lat": 30.71157,
+      "lon": -94.7655
+    },
+    "Indianapolis": {
+      "lat": 38.52567,
+      "lon": -88.85948
+    },
+    "Jacksonville": {
+      "lat": 31.98691,
+      "lon": -84.48897
+    },
+    "Kansas City": {
+      "lat": 39.41104,
+      "lon": -91.1245
+    },
+    "Las Vegas": {
+      "lat": 33.22353,
+      "lon": -115.24994
+    },
+    "Lexington": {
+      "lat": 36.99152,
+      "lon": -84.99876
+    },
+    "Little Rock": {
+      "lat": 34.27518,
+      "lon": -92.06214
+    },
+    "Los Angeles": {
+      "lat": 28.56624,
+      "lon": -116.70249
+    },
+    "Louisville": {
+      "lat": 37.36588,
+      "lon": -87.47153
+    },
+    "Lubbock": {
+      "lat": 29.87534,
+      "lon": -99.85456
+    },
+    "Madison": {
+      "lat": 41.70243,
+      "lon": -89.85588
+    },
+    "Memphis": {
+      "lat": 35.56802,
+      "lon": -89.52871
+    },
+    "Milwaukee": {
+      "lat": 39.6218,
+      "lon": -88.48008
+    },
+    "Mobile": {
+      "lat": 31.80442,
+      "lon": -88.25195
+    },
+    "Montgomery": {
+      "lat": 31.37602,
+      "lon": -86.10743
+    },
+    "Nashville": {
+      "lat": 35.29479,
+      "lon": -88.08915
+    },
+    "New Orleans": {
+      "lat": 32.53273,
+      "lon": -92.19519
+    },
+    "New York": {
+      "lat": 40.00674,
+      "lon": -73.7984
+    },
+    "Oklahoma City": {
+      "lat": 31.88294,
+      "lon": -98.58097
+    },
+    "Philadelphia": {
+      "lat": 39.22317,
+      "lon": -72.9671
+    },
+    "Phoenix": {
+      "lat": 28.75668,
+      "lon": -115.87725
+    },
+    "Providence": {
+      "lat": 37.37287,
+      "lon": -69.5
+    },
+    "Raleigh": {
+      "lat": 35.37376,
+      "lon": -77.47605
+    },
+    "Reno": {
+      "lat": 39.54838,
+      "lon": -118.64843
+    },
+    "Richmond": {
+      "lat": 38.09122,
+      "lon": -76.78906
+    },
+    "Salt Lake City": {
+      "lat": 35.03488,
+      "lon": -113.18895
+    },
+    "San Antonio": {
+      "lat": 29.50969,
+      "lon": -98.40059
+    },
+    "San Francisco": {
+      "lat": 35.1967,
+      "lon": -121.69849
+    },
+    "Savannah": {
+      "lat": 33.60973,
+      "lon": -82.29994
+    },
+    "Shreveport": {
+      "lat": 32.54628,
+      "lon": -92.31888
+    },
+    "St. Louis": {
+      "lat": 38.38204,
+      "lon": -89.88819
+    },
+    "Syracuse": {
+      "lat": 42.80915,
+      "lon": -76.89973
+    },
+    "Tampa": {
+      "lat": 28.35765,
+      "lon": -86.94782
+    },
+    "Toledo": {
+      "lat": 41.97663,
+      "lon": -84.45902
+    },
+    "Tucson": {
+      "lat": 30.92733,
+      "lon": -113.23037
+    },
+    "Tulsa": {
+      "lat": 33.45894,
+      "lon": -94.78556
+    },
+    "Washington": {
+      "lat": 38.87577,
+      "lon": -77.05086
+    }
+  },
+  "coordinate_conflicts": [],
+  "seed": 42,
+  "objective": "regression_l1 on log(posted_rate)",
+  "n_rows": 48000,
+  "train_end": "2025-10-31",
+  "august_reproduction": {
+    "mae": 89.17062173429937,
+    "trees": 429,
+    "expected_mae": 89.17062173429937
+  },
+  "decision_mae_mean": 100.18379858139934,
+  "incumbent_decision_mae_mean": 114.72732527561438
+}

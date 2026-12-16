@@ -1,0 +1,1294 @@
+{
+  "target": "posted_rate",
+  "seed": 42,
+  "objective": "regression_l1",
+  "params": {
+    "objective": "regression_l1",
+    "metric": "mae",
+    "learning_rate": 0.05,
+    "num_leaves": 31,
+    "min_child_samples": 40,
+    "feature_fraction": 0.9,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "verbosity": -1,
+    "seed": 42,
+    "deterministic": true,
+    "force_row_wise": true,
+    "num_threads": 4,
+    "feature_fraction_seed": 42,
+    "bagging_seed": 42,
+    "data_random_seed": 42
+  },
+  "regime": {
+    "threshold": -0.4182650075398679,
+    "gap_low": -0.7248178448786078,
+    "gap_high": -0.111712170201128,
+    "gap": 0.6131056746774798,
+    "n_days": 304,
+    "n_quote_following_days": 150,
+    "n_other_days": 154,
+    "rule": "A day is quote-following when corr(log(distance), quote_signal) is below the threshold.",
+    "development_quote_following_days": 150,
+    "development_other_days": 154,
+    "validation_quote_following_days": 0,
+    "validation_other_days": 61,
+    "validation_qcorr_min": -0.16841097748914913,
+    "validation_qcorr_max": 0.21455002301057,
+    "august_quote_following_rows": 0,
+    "september_quote_following_rows": 4670,
+    "september_rows": 4670,
+    "october_quote_following_rows": 0,
+    "october_rows": 4853,
+    "blocked_train_months": [
+      "2025-04",
+      "2025-05"
+    ],
+    "blocked_early_stopping_months": [
+      "2025-07"
+    ]
+  },
+  "evaluations": {
+    "blocked_august": {
+      "name": "blocked August, coordinates, no quote",
+      "purpose": "Primary check. The booster has not seen August, and August is the development month whose quote-distance correlation matches November and December.",
+      "metrics": {
+        "n": 4759,
+        "mae": 102.62156563186197,
+        "medae": 37.06207594672378,
+        "mape": 0.04797142925245752,
+        "rmse": 618.9609145778963,
+        "r2": 0.8238650063596646,
+        "bias_actual_minus_predicted": 65.04101605000663,
+        "mean_actual": 2338.407661273377,
+        "mean_predicted": 2273.36664522337,
+        "ae_p90": 126.52337120960219,
+        "ae_p95": 174.16576808078685,
+        "ae_p99": 1140.6544135497707,
+        "share_ae_over_500": 0.013448203404076486,
+        "share_ae_over_1000": 0.011346921622189535
+      },
+      "n_train": 9732,
+      "n_early_stopping": 4912,
+      "train_months": [
+        "2025-04",
+        "2025-05"
+      ],
+      "early_stopping_months": [
+        "2025-07"
+      ],
+      "test_months": [
+        "2025-08"
+      ],
+      "test_start": "2025-08-01",
+      "test_end": "2025-08-31",
+      "trees": 836,
+      "features": [
+        "log_distance",
+        "distance",
+        "market_filled",
+        "market_missing",
+        "weight_abs",
+        "weight_missing",
+        "weight_negative",
+        "dow",
+        "weekend",
+        "pickup_lat",
+        "pickup_lon",
+        "delivery_lat",
+        "delivery_lon",
+        "equipment"
+      ]
+    },
+    "blocked_august_no_coordinates": {
+      "name": "blocked August, no coordinates",
+      "purpose": "Same split without lat/lon, to see whether coordinates are doing real work.",
+      "metrics": {
+        "n": 4759,
+        "mae": 110.91735090836626,
+        "medae": 46.94381553970237,
+        "mape": 0.05326289271061969,
+        "rmse": 619.2385311334816,
+        "r2": 0.823706970674464,
+        "bias_actual_minus_predicted": 52.93697496705511,
+        "mean_actual": 2338.407661273377,
+        "mean_predicted": 2285.4706863063216,
+        "ae_p90": 142.71833881445158,
+        "ae_p95": 189.32474938990637,
+        "ae_p99": 1187.6425791931665,
+        "share_ae_over_500": 0.013658331582265182,
+        "share_ae_over_1000": 0.01155704980037823
+      },
+      "n_train": 9732,
+      "n_early_stopping": 4912,
+      "train_months": [
+        "2025-04",
+        "2025-05"
+      ],
+      "early_stopping_months": [
+        "2025-07"
+      ],
+      "test_months": [
+        "2025-08"
+      ],
+      "test_start": "2025-08-01",
+      "test_end": "2025-08-31",
+      "trees": 220,
+      "features": [
+        "log_distance",
+        "distance",
+        "market_filled",
+        "market_missing",
+        "weight_abs",
+        "weight_missing",
+        "weight_negative",
+        "dow",
+        "weekend",
+        "equipment"
+      ]
+    },
+    "blocked_august_quote_baseline": {
+      "name": "blocked August, distance x quote",
+      "purpose": "Naive baseline on the same August rows.",
+      "metrics": {
+        "n": 4759,
+        "mae": 317.2564475858374,
+        "medae": 190.69293599999992,
+        "mape": 0.14743237057059036,
+        "rmse": 712.245795347117,
+        "r2": 0.7667729145241281,
+        "bias_actual_minus_predicted": 12.860248754150033,
+        "mean_actual": 2338.407661273377,
+        "mean_predicted": 2325.547412519227,
+        "ae_p90": 631.3024225999997,
+        "ae_p95": 911.0603941999989,
+        "ae_p99": 1782.1095590800007,
+        "share_ae_over_500": 0.1506619037612944,
+        "share_ae_over_1000": 0.04223576381592772
+      },
+      "n_train": null,
+      "n_early_stopping": null,
+      "train_months": null,
+      "early_stopping_months": null,
+      "test_months": [
+        "2025-08"
+      ],
+      "test_start": "2025-08-01",
+      "test_end": "2025-08-31",
+      "trees": null,
+      "features": [
+        "distance",
+        "quote_signal"
+      ]
+    },
+    "blocked_august_with_quote": {
+      "name": "blocked August, model allowed to use quote",
+      "purpose": "Same split, but the booster also sees quote_signal and the day's correlation. Training correlations are all strongly positive, so this is an extrapolation test.",
+      "metrics": {
+        "n": 4759,
+        "mae": 171.66377501766686,
+        "medae": 85.44466860701232,
+        "mape": 0.07674065631952401,
+        "rmse": 631.0060815429056,
+        "r2": 0.8169430227368242,
+        "bias_actual_minus_predicted": 12.60936284959265,
+        "mean_actual": 2338.407661273377,
+        "mean_predicted": 2325.7982984237838,
+        "ae_p90": 300.65609543455173,
+        "ae_p95": 395.9210973579873,
+        "ae_p99": 1112.7492231705007,
+        "share_ae_over_500": 0.030258457659172094,
+        "share_ae_over_1000": 0.011346921622189535
+      },
+      "n_train": 9732,
+      "n_early_stopping": 4912,
+      "train_months": [
+        "2025-04",
+        "2025-05"
+      ],
+      "early_stopping_months": [
+        "2025-07"
+      ],
+      "test_months": [
+        "2025-08"
+      ],
+      "test_start": "2025-08-01",
+      "test_end": "2025-08-31",
+      "trees": 927,
+      "features": [
+        "log_distance",
+        "distance",
+        "market_filled",
+        "market_missing",
+        "weight_abs",
+        "weight_missing",
+        "weight_negative",
+        "dow",
+        "weekend",
+        "pickup_lat",
+        "pickup_lon",
+        "delivery_lat",
+        "delivery_lon",
+        "equipment",
+        "quote_signal",
+        "qcorr"
+      ]
+    },
+    "forward_august": {
+      "name": "August 21-31 after seeing August 1-20",
+      "purpose": "Time-ordered check once two weeks of an August-like month are available to train on. Closer to the submitted model, which is allowed to see all of August.",
+      "metrics": {
+        "n": 1700,
+        "mae": 84.54517655174268,
+        "medae": 25.206432361834118,
+        "mape": 0.0378995325536354,
+        "rmse": 666.37084567415,
+        "r2": 0.8070604486496634,
+        "bias_actual_minus_predicted": 32.45891774893055,
+        "mean_actual": 2371.3077941176475,
+        "mean_predicted": 2338.848876368717,
+        "ae_p90": 87.02625853346078,
+        "ae_p95": 119.93784146344204,
+        "ae_p99": 983.9376592513261,
+        "share_ae_over_500": 0.012941176470588235,
+        "share_ae_over_1000": 0.01
+      },
+      "n_train": 16628,
+      "n_early_stopping": 1075,
+      "train_months": [
+        "2025-04",
+        "2025-05",
+        "2025-07",
+        "2025-08"
+      ],
+      "early_stopping_months": [
+        "2025-08"
+      ],
+      "test_months": [
+        "2025-08"
+      ],
+      "test_start": "2025-08-21",
+      "test_end": "2025-08-31",
+      "trees": 1067,
+      "features": [
+        "log_distance",
+        "distance",
+        "market_filled",
+        "market_missing",
+        "weight_abs",
+        "weight_missing",
+        "weight_negative",
+        "dow",
+        "weekend",
+        "pickup_lat",
+        "pickup_lon",
+        "delivery_lat",
+        "delivery_lon",
+        "equipment"
+      ]
+    },
+    "forward_august_quote_baseline": {
+      "name": "August 21-31, distance x quote",
+      "purpose": "Baseline on the forward test window.",
+      "metrics": {
+        "n": 1700,
+        "mae": 315.90472745,
+        "medae": 192.2683085,
+        "mape": 0.14351695317141505,
+        "rmse": 746.7620900073873,
+        "r2": 0.7576997773177235,
+        "bias_actual_minus_predicted": 1.5168302982353015,
+        "mean_actual": 2371.3077941176475,
+        "mean_predicted": 2369.790963819412,
+        "ae_p90": 640.6237255999996,
+        "ae_p95": 923.2262044999991,
+        "ae_p99": 2023.293152689999,
+        "share_ae_over_500": 0.1535294117647059,
+        "share_ae_over_1000": 0.042352941176470586
+      },
+      "n_train": null,
+      "n_early_stopping": null,
+      "train_months": null,
+      "early_stopping_months": null,
+      "test_months": [
+        "2025-08"
+      ],
+      "test_start": "2025-08-21",
+      "test_end": "2025-08-31",
+      "trees": null,
+      "features": [
+        "distance",
+        "quote_signal"
+      ]
+    },
+    "october_no_quote": {
+      "name": "October, coordinates, no quote",
+      "purpose": "October's quotes rise with distance, like April, May, and July. This is a different regime from November and December. Scored with the blocked model.",
+      "metrics": {
+        "n": 4853,
+        "mae": 147.1058590998648,
+        "medae": 65.85885560699285,
+        "mape": 0.06727354006774262,
+        "rmse": 659.5406280047299,
+        "r2": 0.8138255418987415,
+        "bias_actual_minus_predicted": 118.02107262596564,
+        "mean_actual": 2379.051374407583,
+        "mean_predicted": 2261.0303017816173,
+        "ae_p90": 201.47963270938098,
+        "ae_p95": 262.2197363958194,
+        "ae_p99": 1790.6795613336217,
+        "share_ae_over_500": 0.016484648670925202,
+        "share_ae_over_1000": 0.012981660828353597
+      },
+      "n_train": 9732,
+      "n_early_stopping": 4912,
+      "train_months": [
+        "2025-04",
+        "2025-05"
+      ],
+      "early_stopping_months": [
+        "2025-07"
+      ],
+      "test_months": [
+        "2025-10"
+      ],
+      "test_start": "2025-10-01",
+      "test_end": "2025-10-31",
+      "trees": 836,
+      "features": [
+        "log_distance",
+        "distance",
+        "market_filled",
+        "market_missing",
+        "weight_abs",
+        "weight_missing",
+        "weight_negative",
+        "dow",
+        "weekend",
+        "pickup_lat",
+        "pickup_lon",
+        "delivery_lat",
+        "delivery_lon",
+        "equipment"
+      ]
+    },
+    "october_with_quote": {
+      "name": "October, model allowed to use quote",
+      "purpose": "Quote helps on October because that month resembles the training months. Not used for submission.",
+      "metrics": {
+        "n": 4853,
+        "mae": 103.6397300268143,
+        "medae": 29.406335169141016,
+        "mape": 0.04921152452431583,
+        "rmse": 648.1727644342171,
+        "r2": 0.8201880509882654,
+        "bias_actual_minus_predicted": 70.56197180365785,
+        "mean_actual": 2379.051374407583,
+        "mean_predicted": 2308.489402603925,
+        "ae_p90": 107.09885623837937,
+        "ae_p95": 148.45589925888325,
+        "ae_p99": 1747.4675295047846,
+        "share_ae_over_500": 0.015866474345765505,
+        "share_ae_over_1000": 0.01318771893674016
+      },
+      "n_train": 9732,
+      "n_early_stopping": 4912,
+      "train_months": [
+        "2025-04",
+        "2025-05"
+      ],
+      "early_stopping_months": [
+        "2025-07"
+      ],
+      "test_months": [
+        "2025-10"
+      ],
+      "test_start": "2025-10-01",
+      "test_end": "2025-10-31",
+      "trees": 927,
+      "features": [
+        "log_distance",
+        "distance",
+        "market_filled",
+        "market_missing",
+        "weight_abs",
+        "weight_missing",
+        "weight_negative",
+        "dow",
+        "weekend",
+        "pickup_lat",
+        "pickup_lon",
+        "delivery_lat",
+        "delivery_lon",
+        "equipment",
+        "quote_signal",
+        "qcorr"
+      ]
+    },
+    "october_quote_baseline": {
+      "name": "October, distance x quote",
+      "purpose": "Baseline on October.",
+      "metrics": {
+        "n": 4853,
+        "mae": 413.72240696950337,
+        "medae": 279.85339999999997,
+        "mape": 0.20993705816168232,
+        "rmse": 798.018535402139,
+        "r2": 0.7274394800856185,
+        "bias_actual_minus_predicted": 50.796405184628064,
+        "mean_actual": 2379.051374407583,
+        "mean_predicted": 2328.254969222955,
+        "ae_p90": 779.0307744000002,
+        "ae_p95": 1102.6656127999966,
+        "ae_p99": 2191.981142719999,
+        "share_ae_over_500": 0.22975479085102,
+        "share_ae_over_1000": 0.060168967648876984
+      },
+      "n_train": null,
+      "n_early_stopping": null,
+      "train_months": null,
+      "early_stopping_months": null,
+      "test_months": [
+        "2025-10"
+      ],
+      "test_start": "2025-10-01",
+      "test_end": "2025-10-31",
+      "trees": null,
+      "features": [
+        "distance",
+        "quote_signal"
+      ]
+    },
+    "september_quote_rule": {
+      "name": "September, distance x quote",
+      "purpose": "Latest quote-following month. The product has no fitted parameters; the day is selected from quotes and distance only.",
+      "metrics": {
+        "n": 4670,
+        "mae": 71.74932671841542,
+        "medae": 12.9163530000003,
+        "mape": 0.028787985530697672,
+        "rmse": 609.4121142866691,
+        "r2": 0.8399560035123671,
+        "bias_actual_minus_predicted": 33.489588705995715,
+        "mean_actual": 2406.374012847966,
+        "mean_predicted": 2372.88442414197,
+        "ae_p90": 52.369303600000244,
+        "ae_p95": 71.74107894999975,
+        "ae_p99": 1342.5514448400113,
+        "share_ae_over_500": 0.013704496788008565,
+        "share_ae_over_1000": 0.011777301927194861
+      },
+      "n_train": null,
+      "n_early_stopping": null,
+      "train_months": null,
+      "early_stopping_months": null,
+      "test_months": [
+        "2025-09"
+      ],
+      "test_start": "2025-09-01",
+      "test_end": "2025-09-30",
+      "trees": null,
+      "features": [
+        "distance",
+        "quote_signal"
+      ]
+    },
+    "september_if_booster_used": {
+      "name": "September if the booster is used anyway",
+      "purpose": "What the blocked booster would do on a quote-following month. This is why the switch exists.",
+      "metrics": {
+        "n": 4670,
+        "mae": 135.67225133602435,
+        "medae": 60.10654781508151,
+        "mape": 0.05607401441324016,
+        "rmse": 626.183032167056,
+        "r2": 0.8310260284219635,
+        "bias_actual_minus_predicted": 110.70365703057472,
+        "mean_actual": 2406.374012847966,
+        "mean_predicted": 2295.670355817391,
+        "ae_p90": 198.30540139309585,
+        "ae_p95": 277.0012022972627,
+        "ae_p99": 1284.5822968645293,
+        "share_ae_over_500": 0.01841541755888651,
+        "share_ae_over_1000": 0.011349036402569594
+      },
+      "n_train": 9732,
+      "n_early_stopping": 4912,
+      "train_months": [
+        "2025-04",
+        "2025-05"
+      ],
+      "early_stopping_months": [
+        "2025-07"
+      ],
+      "test_months": [
+        "2025-09"
+      ],
+      "test_start": "2025-09-01",
+      "test_end": "2025-09-30",
+      "trees": 836,
+      "features": [
+        "log_distance",
+        "distance",
+        "market_filled",
+        "market_missing",
+        "weight_abs",
+        "weight_missing",
+        "weight_negative",
+        "dow",
+        "weekend",
+        "pickup_lat",
+        "pickup_lon",
+        "delivery_lat",
+        "delivery_lon",
+        "equipment"
+      ]
+    }
+  },
+  "city_holdout": {
+    "held_cities": [
+      "Albuquerque",
+      "Amarillo",
+      "Austin",
+      "Dallas",
+      "Detroit",
+      "Kansas City",
+      "Lubbock",
+      "Providence"
+    ],
+    "seed": 0,
+    "n_test_loads": 904,
+    "n_train": 7912,
+    "n_early_stopping": 3997,
+    "with_coordinates": {
+      "n": 904,
+      "mae": 103.93613296760434,
+      "medae": 40.773227531983025,
+      "mape": 0.03936912699605281,
+      "rmse": 615.7009180674592,
+      "r2": 0.7634502845164097,
+      "bias_actual_minus_predicted": 74.78164332159632,
+      "mean_actual": 2338.9111836283187,
+      "mean_predicted": 2264.1295403067224,
+      "ae_p90": 123.97454782550226,
+      "ae_p95": 160.48763222268684,
+      "ae_p99": 600.5974697285144,
+      "share_ae_over_500": 0.011061946902654867,
+      "share_ae_over_1000": 0.00995575221238938
+    },
+    "without_coordinates": {
+      "n": 904,
+      "mae": 118.41826938713606,
+      "medae": 58.010300252086154,
+      "mape": 0.04758574427116755,
+      "rmse": 614.4126924554033,
+      "r2": 0.7644391107525084,
+      "bias_actual_minus_predicted": 79.7707918121471,
+      "mean_actual": 2338.9111836283187,
+      "mean_predicted": 2259.1403918161714,
+      "ae_p90": 141.44183726565504,
+      "ae_p95": 185.75426345106618,
+      "ae_p99": 591.2654772657503,
+      "share_ae_over_500": 0.011061946902654867,
+      "share_ae_over_1000": 0.00995575221238938
+    }
+  },
+  "blocked_august_slices": {
+    "by_equipment": [
+      {
+        "n": 2700,
+        "mae": 113.1462239743748,
+        "medae": 36.13207512632346,
+        "mape": 0.048515763845605624,
+        "rmse": 737.9578806385235,
+        "r2": 0.7569445899658491,
+        "bias_actual_minus_predicted": 79.41193566467093,
+        "mean_actual": 2238.221755555556,
+        "mean_predicted": 2158.8098198908847,
+        "ae_p90": 127.36470965009309,
+        "ae_p95": 170.15607566648526,
+        "ae_p99": 1340.4622581163524,
+        "share_ae_over_500": 0.013703703703703704,
+        "share_ae_over_1000": 0.011481481481481481,
+        "slice": "Dry Van"
+      },
+      {
+        "n": 860,
+        "mae": 79.45589355453615,
+        "medae": 38.614774635699746,
+        "mape": 0.04883965272806212,
+        "rmse": 383.3754766911777,
+        "r2": 0.9237917659106669,
+        "bias_actual_minus_predicted": 43.23160678750157,
+        "mean_actual": 2409.5113488372094,
+        "mean_predicted": 2366.2797420497077,
+        "ae_p90": 117.7592630660816,
+        "ae_p95": 162.72611736875302,
+        "ae_p99": 927.904332954592,
+        "share_ae_over_500": 0.011627906976744186,
+        "share_ae_over_1000": 0.010465116279069767,
+        "slice": "Flatbed"
+      },
+      {
+        "n": 1199,
+        "mae": 95.53724575005675,
+        "medae": 37.79866498130286,
+        "mape": 0.04612290916028088,
+        "rmse": 434.598323817521,
+        "r2": 0.912060174017093,
+        "bias_actual_minus_predicted": 48.32259153471114,
+        "mean_actual": 2513.0138115095915,
+        "mean_predicted": 2464.69121997488,
+        "ae_p90": 129.64638624678884,
+        "ae_p95": 203.8143633717276,
+        "ae_p99": 1214.5334320198524,
+        "share_ae_over_500": 0.014178482068390326,
+        "share_ae_over_1000": 0.011676396997497914,
+        "slice": "Reefer"
+      }
+    ],
+    "by_distance": [
+      {
+        "n": 1030,
+        "mae": 34.65905498342433,
+        "medae": 17.44280007689906,
+        "mape": 0.05095824281134615,
+        "rmse": 150.01856908687046,
+        "r2": 0.710810288337073,
+        "bias_actual_minus_predicted": 21.255813371223688,
+        "mean_actual": 800.2185922330098,
+        "mean_predicted": 778.962778861786,
+        "ae_p90": 43.184767636074824,
+        "ae_p95": 54.372685925370924,
+        "ae_p99": 542.9754940586986,
+        "share_ae_over_500": 0.010679611650485437,
+        "share_ae_over_1000": 0.0048543689320388345,
+        "slice": "0-500"
+      },
+      {
+        "n": 1470,
+        "mae": 75.7305477024143,
+        "medae": 31.633272206274683,
+        "mape": 0.058114599754702255,
+        "rmse": 381.5392432503586,
+        "r2": 0.36378144860073947,
+        "bias_actual_minus_predicted": 39.84048480497094,
+        "mean_actual": 1635.819476190476,
+        "mean_predicted": 1595.978991385505,
+        "ae_p90": 79.58503655721616,
+        "ae_p95": 96.54671226013458,
+        "ae_p99": 1230.6022731233286,
+        "share_ae_over_500": 0.017687074829931974,
+        "share_ae_over_1000": 0.014965986394557823,
+        "slice": "500-1000"
+      },
+      {
+        "n": 912,
+        "mae": 122.95888331892303,
+        "medae": 54.88821222784327,
+        "mape": 0.0358300407562155,
+        "rmse": 628.501295436156,
+        "r2": 0.20740695627243466,
+        "bias_actual_minus_predicted": 95.98943676357109,
+        "mean_actual": 2569.7449780701754,
+        "mean_predicted": 2473.7555413066048,
+        "ae_p90": 123.88183707476973,
+        "ae_p95": 148.10974785971158,
+        "ae_p99": 1759.0789879834588,
+        "share_ae_over_500": 0.01206140350877193,
+        "share_ae_over_1000": 0.01206140350877193,
+        "slice": "1000-1500"
+      },
+      {
+        "n": 623,
+        "mae": 139.25949012012043,
+        "medae": 66.45268602048054,
+        "mape": 0.04438273470558645,
+        "rmse": 698.984297856763,
+        "r2": 0.16636113137311836,
+        "bias_actual_minus_predicted": 81.76227105644402,
+        "mean_actual": 3506.590192616373,
+        "mean_predicted": 3424.827921559928,
+        "ae_p90": 155.63540217364192,
+        "ae_p95": 189.29038045157773,
+        "ae_p99": 2256.858399597416,
+        "share_ae_over_500": 0.012841091492776886,
+        "share_ae_over_1000": 0.012841091492776886,
+        "slice": "1500-2000"
+      },
+      {
+        "n": 724,
+        "mae": 196.76261761721304,
+        "medae": 87.73422567733019,
+        "mape": 0.04150986075427844,
+        "rmse": 1128.1332432942215,
+        "r2": 0.20752459246626598,
+        "bias_actual_minus_predicted": 125.12559910189555,
+        "mean_actual": 4656.614875690608,
+        "mean_predicted": 4531.489276588712,
+        "ae_p90": 213.02703607411536,
+        "ae_p95": 253.30995495820494,
+        "ae_p99": 2488.209864679071,
+        "share_ae_over_500": 0.011049723756906077,
+        "share_ae_over_1000": 0.011049723756906077,
+        "slice": "2000+"
+      }
+    ]
+  },
+  "importance_blocked_model": [
+    {
+      "feature": "log_distance",
+      "gain": 286477.52289927006,
+      "share": 0.6207865316902901
+    },
+    {
+      "feature": "weight_abs",
+      "gain": 36145.92974242568,
+      "share": 0.07832693515508792
+    },
+    {
+      "feature": "market_filled",
+      "gain": 32784.65198622644,
+      "share": 0.0710431666443823
+    },
+    {
+      "feature": "equipment",
+      "gain": 25711.094629704952,
+      "share": 0.05571502119818158
+    },
+    {
+      "feature": "pickup_lat",
+      "gain": 18782.8842035681,
+      "share": 0.04070183734440231
+    },
+    {
+      "feature": "delivery_lat",
+      "gain": 17838.366969257593,
+      "share": 0.03865510232632729
+    },
+    {
+      "feature": "pickup_lon",
+      "gain": 16055.493604920805,
+      "share": 0.0347916796009123
+    },
+    {
+      "feature": "delivery_lon",
+      "gain": 14699.102020546794,
+      "share": 0.03185242761787448
+    },
+    {
+      "feature": "distance",
+      "gain": 7305.37128174305,
+      "share": 0.01583047791954596
+    },
+    {
+      "feature": "dow",
+      "gain": 5416.02476477623,
+      "share": 0.01173633168580683
+    },
+    {
+      "feature": "weekend",
+      "gain": 105.62040996551514,
+      "share": 0.0002288756455118237
+    },
+    {
+      "feature": "weight_negative",
+      "gain": 77.41087985038757,
+      "share": 0.00016774660410029087
+    },
+    {
+      "feature": "market_missing",
+      "gain": 75.6203396320343,
+      "share": 0.00016386656757681696
+    },
+    {
+      "feature": "weight_missing",
+      "gain": 0.0,
+      "share": 0.0
+    }
+  ],
+  "importance_final_model": [
+    {
+      "feature": "log_distance",
+      "gain": 657536.2119686604,
+      "share": 0.6733611632514883
+    },
+    {
+      "feature": "weight_abs",
+      "gain": 66588.57107794285,
+      "share": 0.0681911609796406
+    },
+    {
+      "feature": "equipment",
+      "gain": 65600.16579592228,
+      "share": 0.06717896770670645
+    },
+    {
+      "feature": "market_filled",
+      "gain": 51514.67694282532,
+      "share": 0.05275448280922783
+    },
+    {
+      "feature": "pickup_lat",
+      "gain": 31345.209085702896,
+      "share": 0.03209959553271875
+    },
+    {
+      "feature": "delivery_lat",
+      "gain": 29550.11845457554,
+      "share": 0.030261302380925958
+    },
+    {
+      "feature": "delivery_lon",
+      "gain": 23907.951053380966,
+      "share": 0.024483344702894556
+    },
+    {
+      "feature": "pickup_lon",
+      "gain": 23590.03913974762,
+      "share": 0.024157781590051337
+    },
+    {
+      "feature": "distance",
+      "gain": 15354.599005699158,
+      "share": 0.0157241387767561
+    },
+    {
+      "feature": "dow",
+      "gain": 11147.421711921692,
+      "share": 0.011415707172569001
+    },
+    {
+      "feature": "weekend",
+      "gain": 225.8044295310974,
+      "share": 0.00023123887410119614
+    },
+    {
+      "feature": "market_missing",
+      "gain": 58.2117600440979,
+      "share": 5.9612744887240544e-05
+    },
+    {
+      "feature": "weight_negative",
+      "gain": 44.83171987533569,
+      "share": 4.591068673683897e-05
+    },
+    {
+      "feature": "weight_missing",
+      "gain": 34.75630974769592,
+      "share": 3.559279129580933e-05
+    }
+  ],
+  "final_model": {
+    "n_rows": 24256,
+    "train_months": [
+      "2025-04",
+      "2025-05",
+      "2025-07",
+      "2025-08",
+      "2025-10"
+    ],
+    "trees": 836,
+    "trees_selected_on": "July 2025 early stopping of the blocked model, before any August row is fit",
+    "weight_median": 31525.5,
+    "market_median": 1.13396,
+    "features": [
+      "log_distance",
+      "distance",
+      "market_filled",
+      "market_missing",
+      "weight_abs",
+      "weight_missing",
+      "weight_negative",
+      "dow",
+      "weekend",
+      "pickup_lat",
+      "pickup_lon",
+      "delivery_lat",
+      "delivery_lon",
+      "equipment"
+    ],
+    "path": "models/rate_model.txt"
+  },
+  "eda": {
+    "n_train": 48000,
+    "n_validation": 12000,
+    "train_start": "2025-01-01",
+    "train_end": "2025-10-31",
+    "validation_start": "2025-11-01",
+    "validation_end": "2025-12-31",
+    "train_n_days": 304,
+    "validation_n_days": 61,
+    "date_overlap_days": 0,
+    "train_loads_per_month": {
+      "2025-01": 4918,
+      "2025-02": 4337,
+      "2025-03": 5036,
+      "2025-04": 4819,
+      "2025-05": 4913,
+      "2025-06": 4783,
+      "2025-07": 4912,
+      "2025-08": 4759,
+      "2025-09": 4670,
+      "2025-10": 4853
+    },
+    "validation_loads_per_month": {
+      "2025-11": 5836,
+      "2025-12": 6164
+    },
+    "train_nulls": {
+      "load_id": 0,
+      "pickup": 0,
+      "delivery": 0,
+      "pickup_lat": 0,
+      "pickup_lon": 0,
+      "delivery_lat": 0,
+      "delivery_lon": 0,
+      "distance": 0,
+      "equipment": 0,
+      "weight": 300,
+      "date": 0,
+      "market_index": 374,
+      "quote_signal": 0,
+      "posted_rate": 0,
+      "qcorr": 0,
+      "quote_following": 0
+    },
+    "validation_nulls": {
+      "load_id": 0,
+      "pickup": 0,
+      "delivery": 0,
+      "pickup_lat": 0,
+      "pickup_lon": 0,
+      "delivery_lat": 0,
+      "delivery_lon": 0,
+      "distance": 0,
+      "equipment": 0,
+      "weight": 165,
+      "date": 0,
+      "market_index": 249,
+      "quote_signal": 0,
+      "qcorr": 0,
+      "quote_following": 0
+    },
+    "negative_weight_train": 292,
+    "negative_weight_validation": 145,
+    "weight_min_train": -47500.0,
+    "weight_max_train": 47500.0,
+    "weight_abs_min_train": 5000.0,
+    "weight_abs_max_train": 47500.0,
+    "distance_min_train": 70.0,
+    "distance_max_train": 3439.8,
+    "distance_min_validation": 70.0,
+    "distance_max_validation": 3325.7,
+    "rate_min": 57.22,
+    "rate_max": 25533.0,
+    "rate_mean": 2373.9806822916667,
+    "rate_median": 2030.76,
+    "nonpositive_rate": 0,
+    "nonpositive_distance": 0,
+    "duplicate_load_id_train": 0,
+    "duplicate_load_id_validation": 0,
+    "same_city_pickup_delivery": 0,
+    "equipment_train": {
+      "Dry Van": 27202,
+      "Reefer": 12045,
+      "Flatbed": 8753
+    },
+    "equipment_validation": {
+      "Dry Van": 6780,
+      "Reefer": 3051,
+      "Flatbed": 2169
+    },
+    "n_cities_train": 64,
+    "n_cities_validation": 72,
+    "cities_only_in_validation": [
+      "Allentown",
+      "Charlotte",
+      "Chicago",
+      "Jackson",
+      "Knoxville",
+      "Laredo",
+      "Norfolk",
+      "San Diego"
+    ],
+    "n_lanes_train": 4014,
+    "n_lanes_validation": 4214,
+    "unseen_lane_loads": 1461,
+    "unseen_lane_share": 0.12175,
+    "unseen_city_load_share": 0.12058333333333333,
+    "lane_distance_std_median": 15.936373489599214,
+    "correlation_with_posted_rate": {
+      "distance": 0.9085191518300776,
+      "weight": 0.034839864177600086,
+      "market_index": 0.03416509829557759,
+      "quote_signal": -0.03985797823788123
+    },
+    "haversine_correlation_with_distance": 0.9995349596237133,
+    "haversine_median_distance_ratio": 1.1822307771142353,
+    "haversine_median_abs_pct_error": 0.1541414592152962,
+    "pickup_lat_min": 28.35765,
+    "pickup_lat_max": 44.30296,
+    "pickup_lon_min": -121.69849,
+    "pickup_lon_max": -69.5,
+    "example_coordinates": {
+      "Phoenix": {
+        "lat": 28.75668,
+        "lon": -115.87725
+      },
+      "Dallas": {
+        "lat": 31.83025,
+        "lon": -94.38343
+      },
+      "Chicago": {
+        "lat": 40.512,
+        "lon": -86.86737
+      },
+      "Laredo": {
+        "lat": 25.5,
+        "lon": -97.22681
+      },
+      "Lexington": {
+        "lat": 36.99152,
+        "lon": -84.99876
+      },
+      "Fort Wayne": {
+        "lat": 41.31561,
+        "lon": -85.36206
+      }
+    },
+    "lexington_fort_wayne": {
+      "n": 32,
+      "distance_min": 346.3,
+      "distance_median": 362.3,
+      "distance_max": 384.5,
+      "equipment": {
+        "Dry Van": 21,
+        "Reefer": 8,
+        "Flatbed": 3
+      }
+    },
+    "market_min_train": 0.67639,
+    "market_max_train": 1.46778,
+    "market_min_validation": 0.72361,
+    "market_max_validation": 1.09895,
+    "quote_min_train": 0.69228,
+    "quote_max_train": 3.61035,
+    "loads_per_day_train_min": 115,
+    "loads_per_day_validation_min": 163,
+    "daily_qcorr_by_month": {
+      "2025-01": {
+        "min": -0.8870783958153804,
+        "median": -0.8206697035416853,
+        "max": -0.7597045556621552,
+        "n_days": 31
+      },
+      "2025-02": {
+        "min": -0.8633285425448488,
+        "median": -0.8220271202202503,
+        "max": -0.7605427789868574,
+        "n_days": 28
+      },
+      "2025-03": {
+        "min": -0.8639355560333412,
+        "median": -0.8080309129642891,
+        "max": -0.7248178448786078,
+        "n_days": 31
+      },
+      "2025-04": {
+        "min": 0.7154188810656601,
+        "median": 0.818771952973911,
+        "max": 0.8657123643385396,
+        "n_days": 30
+      },
+      "2025-05": {
+        "min": 0.7729743168653014,
+        "median": 0.8249769104331962,
+        "max": 0.8697404240343019,
+        "n_days": 31
+      },
+      "2025-06": {
+        "min": -0.871228426738084,
+        "median": -0.800854401831551,
+        "max": -0.7316040668736614,
+        "n_days": 30
+      },
+      "2025-07": {
+        "min": 0.7049890844316389,
+        "median": 0.824179291549334,
+        "max": 0.856678266255679,
+        "n_days": 31
+      },
+      "2025-08": {
+        "min": -0.111712170201128,
+        "median": 0.017034872905760556,
+        "max": 0.15315287786933088,
+        "n_days": 31
+      },
+      "2025-09": {
+        "min": -0.8531594191374093,
+        "median": -0.8052347537722964,
+        "max": -0.7639829506459567,
+        "n_days": 30
+      },
+      "2025-10": {
+        "min": 0.7356558802585911,
+        "median": 0.821983918027994,
+        "max": 0.8806082097708096,
+        "n_days": 31
+      }
+    },
+    "monthly_quote_baseline": [
+      {
+        "month": "2025-01",
+        "n": 4918,
+        "median_market": 0.9329050000000001,
+        "median_quote": 2.028715,
+        "median_rpm": 2.0291576557165607,
+        "median_multiplier": 1.000052455079421,
+        "share_within_3pct_of_quote": 0.977836518910126,
+        "quote_baseline_mae": 75.34788977612851,
+        "quote_baseline_medae": 12.699011500000324,
+        "quote_baseline_mape": 0.034925813593123134,
+        "quote_baseline_rmse": 628.5159912448772
+      },
+      {
+        "month": "2025-02",
+        "n": 4337,
+        "median_market": 0.99313,
+        "median_quote": 2.0604,
+        "median_rpm": 2.061142796226214,
+        "median_multiplier": 1.0000913650910497,
+        "share_within_3pct_of_quote": 0.9797094765967258,
+        "quote_baseline_mae": 55.242640580355086,
+        "quote_baseline_medae": 12.951724999999897,
+        "quote_baseline_mape": 0.02848087486471722,
+        "quote_baseline_rmse": 399.59779222276416
+      },
+      {
+        "month": "2025-03",
+        "n": 5036,
+        "median_market": 1.06485,
+        "median_quote": 2.13958,
+        "median_rpm": 2.1392786400606116,
+        "median_multiplier": 0.9999173787026535,
+        "share_within_3pct_of_quote": 0.9793486894360603,
+        "quote_baseline_mae": 63.85647916898331,
+        "quote_baseline_medae": 12.787852500000099,
+        "quote_baseline_mape": 0.03164319862950454,
+        "quote_baseline_rmse": 532.8216430785901
+      },
+      {
+        "month": "2025-04",
+        "n": 4819,
+        "median_market": 1.207125,
+        "median_quote": 2.00233,
+        "median_rpm": 2.1466988540515386,
+        "median_multiplier": 1.0711362740231012,
+        "share_within_3pct_of_quote": 0.11101888358580618,
+        "quote_baseline_mae": 403.31303918323306,
+        "quote_baseline_medae": 273.68369500000006,
+        "quote_baseline_mape": 0.20101396263480356,
+        "quote_baseline_rmse": 723.260600093994
+      },
+      {
+        "month": "2025-05",
+        "n": 4913,
+        "median_market": 1.304025,
+        "median_quote": 1.95692,
+        "median_rpm": 2.1901941557168074,
+        "median_multiplier": 1.1175275002753335,
+        "share_within_3pct_of_quote": 0.10278852025239162,
+        "quote_baseline_mae": 403.3985801180541,
+        "quote_baseline_medae": 297.1406279999999,
+        "quote_baseline_mape": 0.20996460244477852,
+        "quote_baseline_rmse": 730.6548062460347
+      },
+      {
+        "month": "2025-06",
+        "n": 4783,
+        "median_market": 1.27513,
+        "median_quote": 2.24699,
+        "median_rpm": 2.2478847651180898,
+        "median_multiplier": 1.0003941941777796,
+        "share_within_3pct_of_quote": 0.9832740957558018,
+        "quote_baseline_mae": 82.84538374848422,
+        "quote_baseline_medae": 12.912259000000176,
+        "quote_baseline_mape": 0.028107441019396884,
+        "quote_baseline_rmse": 695.1260029056419
+      },
+      {
+        "month": "2025-07",
+        "n": 4912,
+        "median_market": 1.2121,
+        "median_quote": 1.96338,
+        "median_rpm": 2.1874218297132746,
+        "median_multiplier": 1.114953759173875,
+        "share_within_3pct_of_quote": 0.09670195439739414,
+        "quote_baseline_mae": 415.7702532677117,
+        "quote_baseline_medae": 293.10622650000016,
+        "quote_baseline_mape": 0.20678077855209973,
+        "quote_baseline_rmse": 792.2781595065321
+      },
+      {
+        "month": "2025-08",
+        "n": 4759,
+        "median_market": 0.98234,
+        "median_quote": 2.05223,
+        "median_rpm": 2.120525234741784,
+        "median_multiplier": 1.0403691190131459,
+        "share_within_3pct_of_quote": 0.14666946837570918,
+        "quote_baseline_mae": 317.2564475858374,
+        "quote_baseline_medae": 190.69293599999992,
+        "quote_baseline_mape": 0.14743237057059036,
+        "quote_baseline_rmse": 712.245795347117
+      },
+      {
+        "month": "2025-09",
+        "n": 4670,
+        "median_market": 0.88781,
+        "median_quote": 2.15975,
+        "median_rpm": 2.1596216424733026,
+        "median_multiplier": 1.0001914834371246,
+        "share_within_3pct_of_quote": 0.982441113490364,
+        "quote_baseline_mae": 71.74932671841542,
+        "quote_baseline_medae": 12.9163530000003,
+        "quote_baseline_mape": 0.028787985530697672,
+        "quote_baseline_rmse": 609.4121142866691
+      },
+      {
+        "month": "2025-10",
+        "n": 4853,
+        "median_market": 0.95818,
+        "median_quote": 1.98584,
+        "median_rpm": 2.1638275204665245,
+        "median_multiplier": 1.0923184980144058,
+        "share_within_3pct_of_quote": 0.10302905419328251,
+        "quote_baseline_mae": 413.72240696950337,
+        "quote_baseline_medae": 279.85339999999997,
+        "quote_baseline_mape": 0.20993705816168232,
+        "quote_baseline_rmse": 798.018535402139
+      }
+    ],
+    "equipment_median_rpm": {
+      "Dry Van": 2.046203197542817,
+      "Flatbed": 2.219683448391985,
+      "Reefer": 2.3115399480978414
+    },
+    "coordinate_conflicts": [],
+    "validation_qcorr_by_month": {
+      "2025-11": {
+        "min": -0.16841097748914913,
+        "median": -0.0022692191284814033,
+        "max": 0.21455002301057,
+        "n_days": 30
+      },
+      "2025-12": {
+        "min": -0.14552315670420832,
+        "median": 0.014066518683578588,
+        "max": 0.1491942882369416,
+        "n_days": 31
+      }
+    }
+  }
+}
